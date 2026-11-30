@@ -3,12 +3,23 @@ import { Page, Locator } from "@playwright/test";
 export class ToasterPage {
   readonly page: Page;
   readonly positionDropDown: Locator;
+  readonly allPositionDropDownList: Locator;
   readonly dropDownBottomLeft: Locator;
   readonly titleinput: Locator;
   readonly contentInput: Locator;
   readonly timeSelector: Locator;
   readonly showToastButton: Locator;
   readonly toasterContainer: Locator;
+  readonly positions = [
+    "top-right",
+    "top-left",
+    "bottom-left",
+    "bottom-right",
+    "top-end",
+    "top-start",
+    "bottom-end",
+    "bottom-start",
+  ];
 
   constructor(page: Page) {
     this.page = page;
@@ -16,10 +27,11 @@ export class ToasterPage {
       .locator(".form-group")
       .filter({ hasText: "Position:" })
       .locator("nb-select");
-    //   this.positionDropDown = page.getByText("Position:", { exact: true });
     this.dropDownBottomLeft = page.locator("nb-option", {
       hasText: "bottom-left",
     });
+    this.allPositionDropDownList = page.locator("nb-option");
+
     this.titleinput = page.getByText("title");
     this.contentInput = page.getByText("Content:");
     this.timeSelector = page.getByText(
@@ -44,5 +56,14 @@ export class ToasterPage {
     //  await this.contentInput.fill("content");
     //  await this.timeSelector.fill("number");
     await this.showToastButton.click();
+  }
+
+  async selectEachPosition() {
+    for (const position of this.positions) {
+      await this.positionDropDown.click();
+      await this.allPositionDropDownList
+        .getByText(position, { exact: true })
+        .click();
+    }
   }
 }

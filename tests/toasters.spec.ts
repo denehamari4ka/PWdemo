@@ -11,3 +11,15 @@ test("Select Bottom Left Item", async ({ page, navigation }) => {
   await expect(toasterPage.toasterContainer).toBeVisible();
   await expect(toasterPage.toasterContainer).toContainText("HI");
 });
+
+test("Select each position", async ({ page, navigation }) => {
+  const toasterPage = new ToasterPage(page);
+  await navigation.navigationToPageToastr();
+
+  await toasterPage.selectEachPosition();
+
+  await toasterPage.positionDropDown.click();
+  await expect(toasterPage.allPositionDropDownList).toHaveText(
+    toasterPage.positions,
+  );
+});
