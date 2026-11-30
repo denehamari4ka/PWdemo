@@ -28,7 +28,7 @@ test("Select Min Max Datepicker Data", async ({ page, navigation }) => {
   await datapickerPage.minMaxDatePickerSelect();
 
   await expect(datapickerPage.minMaxDatePickerInput).toHaveValue(
-    "Nov 20, 2026",
+    "Nov 30, 2026",
   );
 });
 

@@ -29,7 +29,7 @@ export class DatepickerPage {
     this.minMaxDatePickerInput = page.getByPlaceholder("Min Max Picker");
     this.minMaxDatePickerValue = page
       .locator(".day-cell:not(.disabled)")
-      .getByText("20", { exact: true });
+      .getByText("30", { exact: true });
     this.minMaxDatePickerDisabledValue = page
       .locator("nb-calendar-day-cell.disabled")
       .getByText("5", { exact: true })
