@@ -27,9 +27,7 @@ export class DatepickerPage {
       .getByText("30", { exact: true })
       .first();
     this.minMaxDatePickerInput = page.getByPlaceholder("Min Max Picker");
-    this.minMaxDatePickerValue = page
-      .locator(".day-cell:not(.disabled)")
-      .getByText("30", { exact: true });
+    this.minMaxDatePickerValue = page.locator(".day-cell:not(.disabled)");
     this.minMaxDatePickerDisabledValue = page
       .locator("nb-calendar-day-cell.disabled")
       .getByText("5", { exact: true })
@@ -49,7 +47,11 @@ export class DatepickerPage {
 
   async minMaxDatePickerSelect() {
     await this.minMaxDatePickerInput.click();
-    await this.minMaxDatePickerValue.click();
+
+    const today = new Date().getDate();
+    await this.minMaxDatePickerValue
+      .getByText(String(today), { exact: true })
+      .click();
   }
 
   async minMaxDatePickerDisabledSelect() {

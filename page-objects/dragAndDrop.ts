@@ -3,7 +3,6 @@ import { Page, Locator } from "@playwright/test";
 export class DragAndDropPage {
   readonly page: Page;
   readonly items: Locator[];
-
   readonly dragDropDoneList: Locator;
   readonly dragDropToDoList: Locator;
   readonly doneItems: Locator;

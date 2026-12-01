@@ -27,9 +27,15 @@ test("Select Min Max Datepicker Data", async ({ page, navigation }) => {
   await navigation.navigationToDatapickerPage();
   await datapickerPage.minMaxDatePickerSelect();
 
-  await expect(datapickerPage.minMaxDatePickerInput).toHaveValue(
-    "Nov 30, 2026",
-  );
+  await datapickerPage.minMaxDatePickerSelect();
+
+  const expected = new Date().toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+
+  await expect(datapickerPage.minMaxDatePickerInput).toHaveValue(expected);
 });
 
 test("Can not Select Disabled value", async ({ page, navigation }) => {
