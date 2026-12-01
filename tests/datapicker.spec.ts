@@ -1,5 +1,6 @@
 import { test, expect } from "./fixtures";
 import { DatepickerPage } from "../page-objects/datepicker";
+import { getDayFromToday } from "../helpers/helpers";
 
 test("Select Datepicker data", async ({ page, navigation }) => {
   const datepickerPage = new DatepickerPage(page);
@@ -44,4 +45,13 @@ test("Can not Select Disabled value", async ({ page, navigation }) => {
   const initialValue = await datapickerPage.minMaxDatePickerInput.inputValue();
   await datapickerPage.minMaxDatePickerDisabledValue.click({ force: true });
   await expect(datapickerPage.minMaxDatePickerInput).toHaveValue(initialValue);
+});
+
+test("Select today data via loop", async ({}) => {
+  //   for (let i = -5; i <= 5; i++) {
+  //     console.log(i);
+  //   }
+  for (let i = -5; i <= 5; i++) {
+    console.log(`offset ${i} -> день ${getDayFromToday(i)}`);
+  }
 });
