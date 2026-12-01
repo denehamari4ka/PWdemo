@@ -10,6 +10,7 @@ export class DatepickerPage {
   readonly minMaxDatePickerInput: Locator;
   readonly minMaxDatePickerValue: Locator;
   readonly minMaxDatePickerDisabledValue: Locator;
+  readonly today = new Date().getDate();
 
   constructor(page: Page) {
     this.page = page;
@@ -45,9 +46,8 @@ export class DatepickerPage {
     await this.rangeDatePickerValue2.click();
   }
 
-  async minMaxDatePickerSelect() {
+  async selectTodayData() {
     await this.minMaxDatePickerInput.click();
-
     const today = new Date().getDate();
     await this.minMaxDatePickerValue
       .getByText(String(today), { exact: true })
