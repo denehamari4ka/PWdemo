@@ -11,6 +11,8 @@ export class DatepickerPage {
   readonly minMaxDatePickerValue: Locator;
   readonly minMaxDatePickerDisabledValue: Locator;
   readonly today = new Date().getDate();
+  readonly nextMonthButton: Locator;
+  readonly prevMonthButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -31,8 +33,14 @@ export class DatepickerPage {
     this.minMaxDatePickerValue = page.locator(".day-cell:not(.disabled)");
     this.minMaxDatePickerDisabledValue = page
       .locator("nb-calendar-day-cell.disabled")
-      .getByText("5", { exact: true })
+      .getByText("18", { exact: true })
       .first();
+    this.prevMonthButton = page.locator(
+      "nb-calendar-pageable-navigation button.prev-month",
+    );
+    this.nextMonthButton = page.locator(
+      "nb-calendar-pageable-navigation button.next-month",
+    );
   }
 
   async commonDatePickerSelect() {
@@ -57,5 +65,26 @@ export class DatepickerPage {
   async minMaxDatePickerDisabledSelect() {
     await this.minMaxDatePickerInput.click();
     await this.minMaxDatePickerDisabledValue.click();
+  }
+
+  async selectDayByOffset(offset: number) {
+    const today = new Date();
+    const target = new Date();
+    target.setDate(today.getDate() + offset);
+
+    await this.minMaxDatePickerInput.click();
+
+    if (target.getMonth() !== today.getMonth()) {
+      if (offset > 0) {
+        await this.nextMonthButton.click();
+      } else {
+        console.log(await this.prevMonthButton.count());
+        await this.prevMonthButton.click();
+      }
+    }
+
+    await this.minMaxDatePickerValue
+      .getByText(String(target.getDate()), { exact: true })
+      .click();
   }
 }

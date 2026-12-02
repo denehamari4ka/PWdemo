@@ -8,7 +8,7 @@ test("Select Datepicker data", async ({ page, navigation }) => {
   await navigation.navigationToDatapickerPage();
   await datepickerPage.commonDatePickerSelect();
 
-  await expect(datepickerPage.commonDatepickerInput).toHaveValue("Nov 2, 2026");
+  await expect(datepickerPage.commonDatepickerInput).toHaveValue("Dec 2, 2026");
 });
 
 test("Select Range Datapicker Data", async ({ page, navigation }) => {
@@ -18,7 +18,7 @@ test("Select Range Datapicker Data", async ({ page, navigation }) => {
   await datapickerPage.rangeDatePickerSelect();
 
   await expect(datapickerPage.rangeDatePickerInput).toHaveValue(
-    "Nov 1, 2026 - Nov 30, 2026",
+    "Nov 30, 2026 - Dec 1, 2026",
   );
 });
 
@@ -26,8 +26,6 @@ test("Select Min Max Datepicker Data", async ({ page, navigation }) => {
   const datapickerPage = new DatepickerPage(page);
 
   await navigation.navigationToDatapickerPage();
-  await datapickerPage.selectTodayData();
-
   await datapickerPage.selectTodayData();
 
   await expect(datapickerPage.minMaxDatePickerInput).toHaveValue(
@@ -47,11 +45,32 @@ test("Can not Select Disabled value", async ({ page, navigation }) => {
   await expect(datapickerPage.minMaxDatePickerInput).toHaveValue(initialValue);
 });
 
-test("Select today data via loop", async ({}) => {
-  //   for (let i = -5; i <= 5; i++) {
-  //     console.log(i);
-  //   }
+// test("Select today data via loop", async ({}) => {
+//   //   for (let i = -5; i <= 5; i++) {
+//   //     console.log(i);
+//   //   }
+//   for (let i = -5; i <= 5; i++) {
+//     console.log(`offset ${i} -> день ${getDayFromToday(i)}`);
+//   }
+// });
+
+test("Select every allowed day", async ({ page, navigation }) => {
+  const datepickerPage = new DatepickerPage(page);
+  await navigation.navigationToDatapickerPage();
+
   for (let i = -5; i <= 5; i++) {
-    console.log(`offset ${i} -> день ${getDayFromToday(i)}`);
+    await datepickerPage.selectDayByOffset(i);
+    await expect(datepickerPage.minMaxDatePickerInput).toHaveValue(
+      new RegExp(`\\b${datepickerPage.today}\\b`),
+    );
   }
+});
+
+test("test", async ({ page, navigation }) => {
+  const datapickerPage = new DatepickerPage(page);
+
+  await navigation.navigationToDatapickerPage();
+  await datapickerPage.minMaxDatePickerInput.click();
+  console.log(await datapickerPage.prevMonthButton.count());
+  console.log(await datapickerPage.nextMonthButton.count());
 });
