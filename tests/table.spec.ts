@@ -24,3 +24,14 @@ test("Filtering by ID", async ({ page, navigation }) => {
     }
   }
 });
+
+test("Pagination", async ({ page, navigation }) => {
+  const tablePage = new TablePage(page);
+  await navigation.navigationToTablesPage();
+
+  for (const pageNumber of [2, 3, 4]) {
+    await tablePage.clickPagination(pageNumber);
+
+    await expect(tablePage.activePage).toContainText(String(pageNumber));
+  }
+});

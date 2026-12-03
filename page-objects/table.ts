@@ -11,6 +11,8 @@ export class TablePage {
   readonly idRowInput: Locator;
   readonly idRowHeader: Locator;
   readonly rows: Locator;
+  readonly pagination: Locator;
+  readonly activePage: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -31,6 +33,8 @@ export class TablePage {
     this.idRowHeader = page
       .locator("a.ng2-smart-sort-link")
       .filter({ has: page.getByText("ID") });
+    this.pagination = page.locator("ng2-smart-table-pager");
+    this.activePage = page.locator("li.ng2-smart-page-item.active");
   }
 
   async editFirstRow(email: string) {
@@ -43,5 +47,11 @@ export class TablePage {
     const ageInput = this.idRowInput;
     await ageInput.clear();
     await ageInput.fill(age);
+  }
+
+  async clickPagination(pageNumber: number) {
+    await this.pagination
+      .getByRole("link", { name: String(pageNumber), exact: true })
+      .click();
   }
 }
