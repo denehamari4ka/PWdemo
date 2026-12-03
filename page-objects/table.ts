@@ -8,9 +8,13 @@ export class TablePage {
   readonly emailInput: Locator;
   readonly checkIcon: Locator;
   readonly emailComponent: Locator;
+  readonly idRowInput: Locator;
+  readonly idRowHeader: Locator;
+  readonly rows: Locator;
 
   constructor(page: Page) {
     this.page = page;
+    this.rows = page.locator("tbody tr");
     this.tableRowId = page.getByRole("row").filter({
       has: page.getByRole("cell").nth(1).getByText("1", { exact: true }),
     });
@@ -23,11 +27,21 @@ export class TablePage {
     this.emailInput = this.editRow.getByPlaceholder("E-mail");
     this.checkIcon = this.editRow.locator(".nb-checkmark");
     this.emailComponent = this.tableRowId.locator("td").nth(5);
+    this.idRowInput = page.locator("input-filter").getByPlaceholder("ID");
+    this.idRowHeader = page
+      .locator("a.ng2-smart-sort-link")
+      .filter({ has: page.getByText("ID") });
   }
 
   async editFirstRow(email: string) {
     await this.editIcon.click();
     await this.emailInput.fill(email);
     await this.checkIcon.click();
+  }
+
+  async filterById(age: string) {
+    const ageInput = this.idRowInput;
+    await ageInput.clear();
+    await ageInput.fill(age);
   }
 }

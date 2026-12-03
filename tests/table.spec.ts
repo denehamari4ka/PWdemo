@@ -8,3 +8,19 @@ test("Edit email in first row", async ({ page, navigation }) => {
   await tablePage.editFirstRow("test@test.com");
   await expect(tablePage.emailComponent).toHaveText("test@test.com");
 });
+
+test("Filtering by ID", async ({ page, navigation }) => {
+  const tablePage = new TablePage(page);
+  await navigation.navigationToTablesPage();
+
+  const idCells = tablePage.rows.locator("td:nth-child(2)");
+
+  for (const id of ["1", "5", "10"]) {
+    await tablePage.filterById(id);
+    await expect(idCells.first()).toContainText(id);
+
+    for (const cell of await idCells.all()) {
+      await expect(cell).toContainText(id);
+    }
+  }
+});

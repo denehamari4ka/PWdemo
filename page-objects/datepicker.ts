@@ -30,7 +30,9 @@ export class DatepickerPage {
       .getByText("30", { exact: true })
       .first();
     this.minMaxDatePickerInput = page.getByPlaceholder("Min Max Picker");
-    this.minMaxDatePickerValue = page.locator(".day-cell:not(.disabled)");
+    this.minMaxDatePickerValue = this.minMaxDatePickerValue = page.locator(
+      ".day-cell:not(.disabled):not(.bounding-month)",
+    );
     this.minMaxDatePickerDisabledValue = page
       .locator("nb-calendar-day-cell.disabled")
       .getByText("18", { exact: true })
@@ -78,7 +80,6 @@ export class DatepickerPage {
       if (offset > 0) {
         await this.nextMonthButton.click();
       } else {
-        console.log(await this.prevMonthButton.count());
         await this.prevMonthButton.click();
       }
     }

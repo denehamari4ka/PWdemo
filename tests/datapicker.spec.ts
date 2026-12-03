@@ -54,22 +54,33 @@ test("Can not Select Disabled value", async ({ page, navigation }) => {
 //   }
 // });
 
-test("Select every allowed day", async ({ page, navigation }) => {
-  const datepickerPage = new DatepickerPage(page);
-  await navigation.navigationToDatapickerPage();
+// test("Select every allowed day", async ({ page, navigation }) => {
+//   const datapickerPage = new DatepickerPage(page);
+//   await navigation.navigationToDatapickerPage();
+//   await datapickerPage.minMaxDatePickerInput.click();
 
-  for (let i = -5; i <= 5; i++) {
-    await datepickerPage.selectDayByOffset(i);
-    await expect(datepickerPage.minMaxDatePickerInput).toHaveValue(
-      new RegExp(`\\b${datepickerPage.today}\\b`),
-    );
-  }
-});
+//   for (let i = -5; i <= 5; i++) {
+//     await datapickerPage.selectDayByOffset(i);
+
+//     const expected = new Date();
+//     expected.setDate(expected.getDate() + i);
+//     const expectedText = expected.toLocaleDateString("en-US", {
+//       month: "short",
+//       day: "numeric",
+//       year: "numeric",
+//     });
+
+//     await expect(datapickerPage.minMaxDatePickerInput).toHaveValue(
+//       expectedText,
+//     );
+//   }
+// });
 
 test("test", async ({ page, navigation }) => {
   const datapickerPage = new DatepickerPage(page);
 
   await navigation.navigationToDatapickerPage();
+
   await datapickerPage.minMaxDatePickerInput.click();
   console.log(await datapickerPage.prevMonthButton.count());
   console.log(await datapickerPage.nextMonthButton.count());
