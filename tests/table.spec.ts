@@ -35,3 +35,21 @@ test("Pagination", async ({ page, navigation }) => {
     await expect(tablePage.activePage).toContainText(String(pageNumber));
   }
 });
+
+test("Cancel deleting first Row", async ({ page, navigation }) => {
+  const tablePage = new TablePage(page);
+  await navigation.navigationToTablesPage();
+
+  await tablePage.deleteFirstRowCancel();
+
+  // expect(tablePage.dialog?.type()).toBe("confirm");
+  // expect(tablePage.dialog?.message()).toBe("Are you sure you want to delete?");
+  expect(tablePage.tableRowId).toHaveCount(1);
+});
+
+test("Approve deleting first Row", async ({ page, navigation }) => {
+  const tablePage = new TablePage(page);
+  await navigation.navigationToTablesPage();
+  await tablePage.deleteFirstRowApprove();
+  expect(tablePage.tableRowId).toHaveCount(0);
+});

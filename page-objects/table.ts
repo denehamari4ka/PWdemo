@@ -1,4 +1,4 @@
-import { Page, Locator } from "@playwright/test";
+import { Page, Locator, Dialog } from "@playwright/test";
 
 export class TablePage {
   readonly page: Page;
@@ -13,6 +13,8 @@ export class TablePage {
   readonly rows: Locator;
   readonly pagination: Locator;
   readonly activePage: Locator;
+  readonly deleteIcon: Locator;
+  dialog?: Dialog;
 
   constructor(page: Page) {
     this.page = page;
@@ -35,6 +37,7 @@ export class TablePage {
       .filter({ has: page.getByText("ID") });
     this.pagination = page.locator("ng2-smart-table-pager");
     this.activePage = page.locator("li.ng2-smart-page-item.active");
+    this.deleteIcon = this.tableRowId.locator(".nb-trash");
   }
 
   async editFirstRow(email: string) {
@@ -53,5 +56,20 @@ export class TablePage {
     await this.pagination
       .getByRole("link", { name: String(pageNumber), exact: true })
       .click();
+  }
+
+  async deleteFirstRowCancel() {
+    this.page.once("dialog", async (dialog) => {
+      await dialog.dismiss();
+    });
+    await this.deleteIcon.click();
+  }
+
+  async deleteFirstRowApprove() {
+    this.page.once("dialog", async (dialog) => {
+      this.dialog = dialog;
+      await dialog.accept();
+    });
+    await this.deleteIcon.click();
   }
 }
