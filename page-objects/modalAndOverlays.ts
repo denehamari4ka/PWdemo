@@ -1,4 +1,4 @@
-import { Page, Locator } from "@playwright/test";
+import { Page, Locator, FrameLocator } from "@playwright/test";
 
 export class ModalAndOverlaysPage {
   readonly page: Page;
@@ -10,6 +10,10 @@ export class ModalAndOverlaysPage {
   readonly dialogWithDelay3Component: Locator;
   readonly dialogWithDelay3ComponentTitle: Locator;
   readonly dialogWithDelay3ComponentButton: Locator;
+  readonly iFrame: FrameLocator;
+  readonly iFrameDialog: Locator;
+  readonly iFrameDialogButton: Locator;
+  readonly iFrameDialogDismissButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -31,6 +35,14 @@ export class ModalAndOverlaysPage {
     this.dialogWithDelay3ComponentButton = page.getByRole("button", {
       name: "OK",
     });
+    this.iFrame = page.frameLocator("[data-cy='esc-close-iframe']");
+    this.iFrameDialogButton = this.iFrame.getByRole("button", {
+      name: "Open Dialog with esc close",
+    });
+    this.iFrameDialogDismissButton = page.getByRole("button", {
+      name: "Dismiss Dialog",
+    });
+    this.iFrameDialog = this.page.locator("nb-dialog-container");
   }
 
   async openDialogWithComponent() {
@@ -45,5 +57,12 @@ export class ModalAndOverlaysPage {
   }
   async closedialogWithDelay3Vomponent() {
     await this.dialogWithDelay3ComponentButton.click();
+  }
+  async openIframeDialog() {
+    await this.iFrameDialogButton.click();
+  }
+  async closeIframeDialog() {
+    await this.iFrameDialogButton.click();
+    await this.iFrameDialogDismissButton.click();
   }
 }

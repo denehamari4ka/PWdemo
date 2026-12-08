@@ -58,3 +58,11 @@ test("Close dialog with backdrop", async ({ page, navigation }) => {
   await backdrop.click({ position: { x: 10, y: 10 } });
   await expect(modalandOverlaysPage.dialogWithComponent).toBeHidden();
 });
+
+test("Open iFrame Dialog", async ({ page, navigation }) => {
+  const modalandOverlaysPage = new ModalAndOverlaysPage(page);
+
+  await navigation.navigationToDialogPage();
+  await modalandOverlaysPage.openIframeDialog();
+  await expect(modalandOverlaysPage.iFrameDialog).toBeVisible();
+});
