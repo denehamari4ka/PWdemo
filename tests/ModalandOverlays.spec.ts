@@ -5,7 +5,7 @@ test("Open Dialog with component", async ({ page, navigation }) => {
   const modalandOverlaysPage = new ModalAndOverlaysPage(page);
 
   await navigation.navigationToDialogPage();
-  await page.pause();
+  // await page.pause();
   await modalandOverlaysPage.openDialogWithComponent();
 
   await expect(modalandOverlaysPage.dialogWithComponent).toBeVisible();

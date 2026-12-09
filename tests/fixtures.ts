@@ -7,7 +7,7 @@ type MyFixtures = {
 
 export const test = base.extend<MyFixtures>({
   navigation: async ({ page }, use) => {
-    await page.goto("https://playground.bondaracademy.com");
+    await page.goto("/");
     await use(new NavigationPage(page));
   },
 });
