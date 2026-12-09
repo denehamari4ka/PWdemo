@@ -45,38 +45,38 @@ test("Can not Select Disabled value", async ({ page, navigation }) => {
   await expect(datapickerPage.minMaxDatePickerInput).toHaveValue(initialValue);
 });
 
-// test("Select today data via loop", async ({}) => {
-//   //   for (let i = -5; i <= 5; i++) {
-//   //     console.log(i);
-//   //   }
-//   for (let i = -5; i <= 5; i++) {
-//     console.log(`offset ${i} -> день ${getDayFromToday(i)}`);
-//   }
-// });
+test("Select today data via loop", async ({}) => {
+  for (let i = -5; i <= 5; i++) {
+    console.log(`offset ${i} -> день ${getDayFromToday(i)}`);
+  }
+});
 
-// test("Select every allowed day", async ({ page, navigation }) => {
-//   const datapickerPage = new DatepickerPage(page);
-//   await navigation.navigationToDatapickerPage();
-//   await datapickerPage.minMaxDatePickerInput.click();
+test("Select every allowed day", async ({ page, navigation }) => {
+  const datapickerPage = new DatepickerPage(page);
+  await navigation.navigationToDatapickerPage();
+  await datapickerPage.minMaxDatePickerInput.click();
 
-//   for (let i = -5; i <= 5; i++) {
-//     await datapickerPage.selectDayByOffset(i);
+  for (let i = -5; i <= 5; i++) {
+    await datapickerPage.selectDayByOffset(i);
 
-//     const expected = new Date();
-//     expected.setDate(expected.getDate() + i);
-//     const expectedText = expected.toLocaleDateString("en-US", {
-//       month: "short",
-//       day: "numeric",
-//       year: "numeric",
-//     });
+    const expected = new Date();
+    expected.setDate(expected.getDate() + i);
+    const expectedText = expected.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
 
-//     await expect(datapickerPage.minMaxDatePickerInput).toHaveValue(
-//       expectedText,
-//     );
-//   }
-// });
+    await expect(datapickerPage.minMaxDatePickerInput).toHaveValue(
+      expectedText,
+    );
+  }
+});
 
-test("test", async ({ page, navigation }) => {
+test("Check next and previous button on datapicker", async ({
+  page,
+  navigation,
+}) => {
   const datapickerPage = new DatepickerPage(page);
 
   await navigation.navigationToDatapickerPage();

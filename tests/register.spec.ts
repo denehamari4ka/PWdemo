@@ -13,7 +13,5 @@ test("Register with valid data", async ({ page, navigation }) => {
     "test123",
     true,
   );
-  await expect(page).toHaveURL(
-    "https://playground.bondaracademy.com/auth/register",
-  );
+  await expect(page).toHaveURL("/auth/register");
 });
