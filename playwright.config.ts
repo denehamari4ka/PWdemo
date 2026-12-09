@@ -16,7 +16,7 @@ export default defineConfig({
     baseURL: "https://playground.bondaracademy.com",
     headless: true,
     screenshot: "only-on-failure",
-    trace: "on-first-retry",
+    trace: "retain-on-failure",
   },
 
   projects: [

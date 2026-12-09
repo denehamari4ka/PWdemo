@@ -8,6 +8,7 @@ export class LoginPage {
   readonly registerLink: Locator;
   readonly emailIsRequiredError: Locator;
   readonly invalidEmail: Locator;
+  readonly errorMessage: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -17,12 +18,17 @@ export class LoginPage {
     this.registerLink = page.getByRole("link", { name: "Register" });
     this.emailIsRequiredError = page.getByText("Email is required!");
     this.invalidEmail = page.getByText("Email should be the real one!");
+    this.errorMessage = page.locator("p.caption.status-danger");
   }
 
   async login(email: string, Password: string) {
     await this.emailInput.fill(email);
     await this.passwordInput.fill(Password);
     await this.loginbutton.click();
+  }
+  async fillCredentials(email: string, password: string) {
+    await this.emailInput.fill(email);
+    await this.passwordInput.fill(password);
   }
 
   async openRegisterPageFromLogin() {

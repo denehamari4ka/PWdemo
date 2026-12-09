@@ -1,6 +1,7 @@
 import { test, expect } from "./fixtures";
 import { LoginPage } from "../page-objects/loginPage";
 import { faker } from "@faker-js/faker";
+import { invalidLogins, blockedLogins } from "../test-data/loginData";
 
 test("Login with valid data", async ({ page, navigation }) => {
   const loginPage = new LoginPage(page);
@@ -10,9 +11,7 @@ test("Login with valid data", async ({ page, navigation }) => {
   await navigation.navigateToLoginPage();
   await loginPage.login(ramdomEmail, "test123");
 
-  await expect(page).toHaveURL(
-    "https://playground.bondaracademy.com/pages/iot-dashboard",
-  );
+  await expect(page).toHaveURL("/pages/iot-dashboard");
 });
 
 test("Click on Register link", async ({ page, navigation }) => {
@@ -21,9 +20,7 @@ test("Click on Register link", async ({ page, navigation }) => {
   await navigation.navigateToLoginPage();
   await loginPage.openRegisterPageFromLogin();
 
-  await expect(page).toHaveURL(
-    "https://playground.bondaracademy.com/auth/register",
-  );
+  await expect(page).toHaveURL("/auth/register");
 });
 
 test("Login with empty data", async ({ page, navigation }) => {
@@ -53,4 +50,13 @@ test("Email should be the real one", async ({ page, navigation }) => {
   );
 });
 
-// Login page test cases: positiv / negativ
+for (const data of blockedLogins) {
+  test(`${data.id} Login button disabled: ${data.name}`, async ({ page }) => {
+    const loginPage = new LoginPage(page);
+    await page.goto("/auth/login");
+
+    await loginPage.fillCredentials(data.email, data.password);
+
+    await expect(loginPage.loginbutton).toBeDisabled();
+  });
+}

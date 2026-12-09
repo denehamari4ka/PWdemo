@@ -14,13 +14,13 @@ test("Navigate to Login Page", async ({ page }) => {
   await expect(page).toHaveURL("/auth/login");
 });
 
-test("Navaigate to Register Page", async ({ page }) => {
+test("Navigate to Register Page", async ({ page }) => {
   await navigation.navigateToRegisterPage();
 
   await expect(page).toHaveURL("/auth/register");
 });
 
-test("Naviagte to From Layouts Page", async ({ page }) => {
+test("Navigate to From Layouts Page", async ({ page }) => {
   await navigation.navigateToFormLayoutsPage();
   await expect(page).toHaveURL("/pages/forms/layouts");
 });
@@ -30,12 +30,12 @@ test("Navigate to Tables Page", async ({ page }) => {
   await expect(page).toHaveURL("/pages/tables/smart-table");
 });
 
-test("Naviage to Drag and Drops Page", async ({ page }) => {
+test("Navigate to Drag and Drops Page", async ({ page }) => {
   await navigation.navigationToExtraDragDropPage();
   await expect(page).toHaveURL("/pages/extra-components/drag-drop");
 });
 
-test("Naviage to PDF Download Page", async ({ page }) => {
+test("Navigate to PDF Download Page", async ({ page }) => {
   await navigation.navigationToExtraPDFDownloadPage();
   await expect(page).toHaveURL("/pages/extra-components/pdf-download");
 });
