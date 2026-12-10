@@ -10,6 +10,7 @@ export class TablePage {
   readonly emailComponent: Locator;
   readonly idRowInput: Locator;
   readonly idRowHeader: Locator;
+  readonly allIds: Locator;
   readonly rows: Locator;
   readonly pagination: Locator;
   readonly activePage: Locator;
@@ -38,6 +39,7 @@ export class TablePage {
     this.pagination = page.locator("ng2-smart-table-pager");
     this.activePage = page.locator("li.ng2-smart-page-item.active");
     this.deleteIcon = this.tableRowId.locator(".nb-trash");
+    this.allIds = page.locator("tbody tr td:nth-child(2)");
   }
 
   async editFirstRow(email: string) {
@@ -71,5 +73,18 @@ export class TablePage {
       await dialog.accept();
     });
     await this.deleteIcon.click();
+  }
+
+  async sortByIdAsc() {
+    await this.idRowHeader.click();
+  }
+
+  async sortByIdDesc() {
+    await this.idRowHeader.dblclick();
+  }
+
+  async getIds(): Promise<number[]> {
+    const texts = await this.allIds.allTextContents();
+    return texts.map((t) => Number(t.trim()));
   }
 }

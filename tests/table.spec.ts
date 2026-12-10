@@ -53,3 +53,24 @@ test("Approve deleting first Row", async ({ page, navigation }) => {
   await tablePage.deleteFirstRowApprove();
   expect(tablePage.tableRowId).toHaveCount(0);
 });
+
+test("Sort by ID ascending", async ({ page, navigation }) => {
+  const tablePage = new TablePage(page);
+  await navigation.navigationToTablesPage();
+
+  await tablePage.sortByIdAsc();
+  await expect(tablePage.idRowHeader).toHaveClass(/asc/);
+
+  const ids = await tablePage.getIds();
+  expect(ids).toEqual([...ids].sort((a, b) => a - b));
+});
+
+test("Sort by ID descending", async ({ page, navigation }) => {
+  const tablePage = new TablePage(page);
+  await navigation.navigationToTablesPage();
+
+  await tablePage.sortByIdDesc();
+  await expect(tablePage.idRowHeader).toHaveClass(/desc/);
+  const ids = await tablePage.getIds();
+  expect(ids).toEqual([...ids].sort((a, b) => b - a));
+});
